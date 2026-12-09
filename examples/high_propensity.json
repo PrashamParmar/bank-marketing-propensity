@@ -1,0 +1,21 @@
+{
+  "age": 61,
+  "job": "retired",
+  "marital": "married",
+  "education": "high.school",
+  "default": "no",
+  "housing": "yes",
+  "loan": "no",
+  "contact": "cellular",
+  "month": "mar",
+  "day_of_week": "tue",
+  "campaign": 1,
+  "pdays": 6,
+  "previous": 1,
+  "poutcome": "success",
+  "emp.var.rate": -1.8,
+  "cons.price.idx": 93.369,
+  "cons.conf.idx": -34.8,
+  "euribor3m": 0.639,
+  "nr.employed": 5008.7
+}

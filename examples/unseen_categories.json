@@ -1,0 +1,22 @@
+{
+  "age": 29,
+  "job": "freelancer",
+  "marital": "single",
+  "education": "university.degree",
+  "default": "no",
+  "housing": "no",
+  "loan": "no",
+  "contact": "cellular",
+  "month": "jan",
+  "day_of_week": "thu",
+  "duration": 640,
+  "campaign": 1,
+  "pdays": 999,
+  "previous": 0,
+  "poutcome": "nonexistent",
+  "emp.var.rate": -1.8,
+  "cons.price.idx": 92.893,
+  "cons.conf.idx": -46.2,
+  "euribor3m": 1.313,
+  "nr.employed": 5099.1
+}
