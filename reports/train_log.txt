@@ -1,0 +1,31 @@
+4119 rows, 10.9% subscribed. Excluded from modeling: duration
+train 3295 rows, test 824 rows
+
+5-fold stratified CV on the training split:
+  dummy                    AP 0.110  AUC 0.500  F1 0.000  recall 0.000  acc 0.890
+  logreg                   AP 0.435  AUC 0.770  F1 0.337  recall 0.238  acc 0.899
+  logreg_balanced          AP 0.430  AUC 0.766  F1 0.422  recall 0.615  acc 0.815
+  random_forest            AP 0.451  AUC 0.772  F1 0.315  recall 0.211  acc 0.901
+  random_forest_balanced   AP 0.444  AUC 0.771  F1 0.493  recall 0.563  acc 0.873
+
+selected random_forest (highest CV average precision)
+threshold 0.190, chosen by max F1 on out-of-fold training predictions
+
+held-out test set:
+                      threshold accuracy precision_yes recall_yes  f1_yes average_precision roc_auc   brier share_contacted
+random_forest @ 0.190    0.1896   0.8762        0.4444     0.5333  0.4848            0.4508  0.7733  0.0774          0.1311
+random_forest @ 0.5         0.5   0.8993        0.7692     0.1111  0.1942            0.4508  0.7733  0.0774          0.0158
+dummy (always no)           0.5   0.8908           0.0        0.0     0.0            0.1092     0.5  0.1092             0.0
+
+workload by threshold (test set):
+ threshold  contacted  share_contacted  subscribers_reached  precision  recall
+      0.10        189            0.229                   57      0.302   0.633
+      0.19        108            0.131                   48      0.444   0.533
+      0.20        105            0.127                   46      0.438   0.511
+      0.30         79            0.096                   39      0.494   0.433
+      0.40         45            0.055                   24      0.533   0.267
+      0.50         13            0.016                   10      0.769   0.111
+      0.60          8            0.010                    8      1.000   0.089
+      0.70          5            0.006                    5      1.000   0.056
+
+saved models\model.joblib and reports under reports

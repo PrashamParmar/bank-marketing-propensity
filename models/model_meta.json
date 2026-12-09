@@ -1,0 +1,62 @@
+{
+  "model": "random_forest",
+  "threshold": 0.1896,
+  "features": [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "excluded": [
+    "duration"
+  ],
+  "sklearn_version": "1.7.2",
+  "cv": {
+    "accuracy_mean": 0.9014,
+    "accuracy_std": 0.0081,
+    "precision_mean": 0.6465,
+    "precision_std": 0.1052,
+    "recall_mean": 0.2106,
+    "recall_std": 0.0667,
+    "f1_mean": 0.3146,
+    "f1_std": 0.0847,
+    "roc_auc_mean": 0.7717,
+    "roc_auc_std": 0.0339,
+    "average_precision_mean": 0.4506,
+    "average_precision_std": 0.0673,
+    "brier_mean": 0.0776,
+    "brier_std": 0.0058
+  },
+  "test": {
+    "threshold": 0.1896,
+    "accuracy": 0.8762,
+    "precision_yes": 0.4444,
+    "recall_yes": 0.5333,
+    "f1_yes": 0.4848,
+    "average_precision": 0.4508,
+    "roc_auc": 0.7733,
+    "brier": 0.0774,
+    "share_contacted": 0.1311,
+    "confusion_matrix": {
+      "tn": 674,
+      "fp": 60,
+      "fn": 42,
+      "tp": 48
+    }
+  }
+}

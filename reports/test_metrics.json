@@ -1,0 +1,53 @@
+{
+  "random_forest @ 0.190": {
+    "threshold": 0.1896,
+    "accuracy": 0.8762,
+    "precision_yes": 0.4444,
+    "recall_yes": 0.5333,
+    "f1_yes": 0.4848,
+    "average_precision": 0.4508,
+    "roc_auc": 0.7733,
+    "brier": 0.0774,
+    "share_contacted": 0.1311,
+    "confusion_matrix": {
+      "tn": 674,
+      "fp": 60,
+      "fn": 42,
+      "tp": 48
+    }
+  },
+  "random_forest @ 0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8993,
+    "precision_yes": 0.7692,
+    "recall_yes": 0.1111,
+    "f1_yes": 0.1942,
+    "average_precision": 0.4508,
+    "roc_auc": 0.7733,
+    "brier": 0.0774,
+    "share_contacted": 0.0158,
+    "confusion_matrix": {
+      "tn": 731,
+      "fp": 3,
+      "fn": 80,
+      "tp": 10
+    }
+  },
+  "dummy (always no)": {
+    "threshold": 0.5,
+    "accuracy": 0.8908,
+    "precision_yes": 0.0,
+    "recall_yes": 0.0,
+    "f1_yes": 0.0,
+    "average_precision": 0.1092,
+    "roc_auc": 0.5,
+    "brier": 0.1092,
+    "share_contacted": 0.0,
+    "confusion_matrix": {
+      "tn": 734,
+      "fp": 0,
+      "fn": 90,
+      "tp": 0
+    }
+  }
+}
