@@ -1,11 +1,8 @@
 import argparse
 import json
-
 import joblib
 import matplotlib
-
 matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -32,7 +29,6 @@ from sklearn.metrics import (
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
-
 from features import (
     CATEGORICAL_FEATURES,
     DATA_PATH,
@@ -46,11 +42,9 @@ from features import (
     add_contact_history,
     load_data,
 )
-
 SEED = 42
 REPORTS = ROOT / "reports"
 FIGURES = REPORTS / "figures"
-
 SCORING = {
     "accuracy": "accuracy",
     "precision": make_scorer(precision_score, zero_division=0),
@@ -60,8 +54,6 @@ SCORING = {
     "average_precision": "average_precision",
     "brier": "neg_brier_score",
 }
-
-
 def build_pipeline(classifier):
     preprocess = ColumnTransformer(
         [
@@ -76,8 +68,6 @@ def build_pipeline(classifier):
             ("clf", classifier),
         ]
     )
-
-
 def candidate_models():
     forest = dict(n_estimators=400, min_samples_leaf=5, n_jobs=-1, random_state=SEED)
     return {
@@ -87,8 +77,6 @@ def candidate_models():
         "random_forest": RandomForestClassifier(**forest),
         "random_forest_balanced": RandomForestClassifier(class_weight="balanced_subsample", **forest),
     }
-
-
 def run_cv(X, y, cv):
     rows = []
     for name, classifier in candidate_models().items():
@@ -106,14 +94,10 @@ def run_cv(X, y, cv):
             f"F1 {row['f1_mean']:.3f}  recall {row['recall_mean']:.3f}  acc {row['accuracy_mean']:.3f}"
         )
     return pd.DataFrame(rows).set_index("model")
-
-
 def pick_threshold(y_true, proba):
     precision, recall, thresholds = precision_recall_curve(y_true, proba)
     f1 = 2 * precision * recall / np.clip(precision + recall, 1e-12, None)
     return float(thresholds[np.argmax(f1[:-1])])
-
-
 def evaluate(y_true, proba, threshold):
     pred = (proba >= threshold).astype(int)
     tn, fp, fn, tp = confusion_matrix(y_true, pred, labels=[0, 1]).ravel()
@@ -131,8 +115,6 @@ def evaluate(y_true, proba, threshold):
     metrics = {key: round(float(value), 4) for key, value in metrics.items()}
     metrics["confusion_matrix"] = {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)}
     return metrics
-
-
 def threshold_table(y_true, proba, thresholds):
     y_true = np.asarray(y_true)
     rows = []
@@ -149,14 +131,10 @@ def threshold_table(y_true, proba, thresholds):
             }
         )
     return pd.DataFrame(rows)
-
-
 def save_figure(fig, name):
     fig.tight_layout()
     fig.savefig(FIGURES / name, dpi=120)
     plt.close(fig)
-
-
 def plot_cv(cv_results):
     metrics = ["average_precision", "roc_auc", "f1", "recall"]
     means = cv_results[[f"{m}_mean" for m in metrics]].set_axis(metrics, axis=1)
@@ -167,8 +145,6 @@ def plot_cv(cv_results):
     ax.set_ylabel("mean score, 5-fold CV on train")
     ax.set_title("Model comparison (error bars = std across folds)")
     save_figure(ax.figure, "cv_comparison.png")
-
-
 def plot_test_results(name, y_test, proba, threshold, table):
     pred = (proba >= threshold).astype(int)
 
@@ -204,8 +180,6 @@ def plot_test_results(name, y_test, proba, threshold, table):
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False)
     ax.set_title("Threshold vs outreach workload (test set)")
     save_figure(fig, "threshold_workload.png")
-
-
 def plot_permutation_importance(model, X_test, y_test):
     result = permutation_importance(
         model, X_test, y_test, scoring="average_precision", n_repeats=10, random_state=SEED
@@ -218,8 +192,6 @@ def plot_permutation_importance(model, X_test, y_test):
     ax.set_title("Permutation importance (test set)")
     save_figure(ax.figure, "permutation_importance.png")
     return importances.sort_values("mean", ascending=False)
-
-
 def main():
     parser = argparse.ArgumentParser(description="Train and evaluate the term deposit propensity model.")
     parser.add_argument("--data", default=DATA_PATH, help="path to bank-additional.csv")
@@ -298,7 +270,5 @@ def main():
     print("\nworkload by threshold (test set):")
     print(workload.to_string(index=False))
     print(f"\nsaved {MODEL_PATH.relative_to(ROOT)} and reports under {REPORTS.relative_to(ROOT)}")
-
-
 if __name__ == "__main__":
     main()

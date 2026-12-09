@@ -38,7 +38,6 @@ python -m pytest                                    # inference tests (needs a t
 ```
 
 To re-run the EDA notebook: `jupyter nbconvert --to notebook --execute --inplace eda.ipynb`. You can also open it with `jupyter notebook eda.ipynb`.
-
 **API (optional):**
 
 ```bash
